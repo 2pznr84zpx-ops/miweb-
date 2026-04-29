@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego - Atrapa el cuadro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      margin: 10px;
+    }
+    #game {
+      width: 100%;
+      height: 80vh;
+      position: relative;
+      background: #222;
+      overflow: hidden;
+    }
+    #box {
+      width: 50px;
+      height: 50px;
+      background: red;
+      position: absolute;
+      cursor: pointer;
+    }
+    #score {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎮 Atrapa el cuadro</h1>
+<p>Haz clic en el cuadro rojo lo más rápido que puedas</p>
+
+<div id="game">
+  <div id="box"></div>
+</div>
+
+<div id="score">Puntos: 0</div>
+<button onclick="startGame()">Iniciar</button>
+
+<script>
+  const box = document.getElementById("box");
+  const game = document.getElementById("game");
+  const scoreText = document.getElementById("score");
+
+  let score = 0;
+  let playing = false;
+
+  function randomPosition() {
+    const x = Math.random() * (game.clientWidth - 50);
+    const y = Math.random() * (game.clientHeight - 50);
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+  }
+
+  box.addEventListener("click", () => {
+    if (!playing) return;
+    score++;
+    scoreText.textContent = "Puntos: " + score;
+    randomPosition();
+  });
+
+  function startGame() {
+    score = 0;
+    playing = true;
+    scoreText.textContent = "Puntos: 0";
+    randomPosition();
+
+    setTimeout(() => {
+      playing = false;
+      alert("⏰ Tiempo terminado! Tu puntuación: " + score);
+    }, 15000); // 15 segundos
+  }
+</script>
+
+</body>
+</html>
